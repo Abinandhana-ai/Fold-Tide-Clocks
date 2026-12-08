@@ -1112,6 +1112,24 @@ function drawPlayer() {
         : Math.sin(elapsed * 2) * 2;
 
     ctx.translate(0, bob - player.jumpHeight);
+    // Jump landing shadow effect
+if (player.jumpHeight > 0) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.15, 0.4 - player.jumpHeight / 100);
+    ctx.fillStyle = "#5b4636";
+    ctx.beginPath();
+    ctx.ellipse(
+        0,
+        player.height / 2 + player.jumpHeight,
+        17 - player.jumpHeight / 25,
+        5,
+        0,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+    ctx.restore();
+}
 
     if (player.flying) {
         ctx.shadowColor = "#d5ad65";
