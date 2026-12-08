@@ -514,7 +514,8 @@ function collectParcel() {
     $("missionText").textContent =
         "Parcel collected! Reach the golden destination.";
 
-    createParticles(player.x, player.y, "#d6ad66", 18);
+    createParticles(player.x, player.y, "#d6ad66", 30);
+    createParticles(player.x, player.y, "#e8c878", 15);
 
     playSuccessSound();
 
@@ -558,7 +559,12 @@ function completeDelivery() {
 
     $("missionText").textContent =
         "Great delivery! Find the next parcel.";
-
+    createParticles(
+    player.x,
+    player.y,
+    "#e8c878",
+    35
+);
     showMessage("DELIVERY COMPLETE!");
 
     player.x = 165;
@@ -648,6 +654,7 @@ function foldWorld() {
     foldEnergy--;
 
     createParticles(450, 300, "#d6ad66", 25);
+    
 
     playSound(550, 0.2, "triangle");
 
