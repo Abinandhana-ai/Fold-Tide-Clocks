@@ -186,7 +186,9 @@ function startGame(level = 1) {
         speed: config.speed,
         direction: 1,
         moving: false,
-        flying: false,
+        jumping: false,
+        jumpHeight: 0,
+        jumpVelocity: 0,
         flyEnergy: 100,
         carrying: false,
         animation: 0,
@@ -385,30 +387,33 @@ function updatePlayer(delta) {
 
     const flying = player.flying && player.flyEnergy > 0;
 
-    const speed = flying
-        ? player.speed * 1.65
-        : player.speed;
-
+    const speed = player.speed;
     let nextX = player.x + dx * speed * delta;
     let nextY = player.y + dy * speed * delta;
 
     nextX = Math.max(45, Math.min(W - 45, nextX));
     nextY = Math.max(65, Math.min(H - 45, nextY));
 
-    if (player.flying) {
-        player.flyEnergy -= 30 * delta;
+    // Jump physics
+if (player.jumping) {
+    player.jumpHeight += player.jumpVelocity * delta;
+    player.jumpVelocity -= 620 * delta;
 
-        if (player.flyEnergy <= 0) {
-            player.flyEnergy = 0;
-            player.flying = false;
-        }
-    } else {
-        player.flyEnergy = Math.min(
-            100,
-            player.flyEnergy + 12 * delta
+    if (player.jumpHeight <= 0) {
+        player.jumpHeight = 0;
+        player.jumpVelocity = 0;
+        player.jumping = false;
+
+        createParticles(
+            player.x,
+            player.y + 12,
+            "#d6ad66",
+            5
         );
-    }
 
+        playSound(260, 0.08);
+    }
+}
     if (dx < 0) player.direction = -1;
     if (dx > 0) player.direction = 1;
 
@@ -456,19 +461,14 @@ function isOnPaperBridge(x, y) {
 function toggleFlight() {
     if (gameState !== "playing") return;
 
-    if (!player.flying && player.flyEnergy < 10) {
-        playSound(180, 0.1);
-        return;
-    }
+    if (player.jumping) return;
 
-    player.flying = !player.flying;
+    player.jumping = true;
+    player.jumpHeight = 1;
+    player.jumpVelocity = 310;
 
-    playSound(
-        player.flying ? 660 : 440,
-        0.12
-    );
+    playSound(660, 0.12, "triangle");
 }
-
 /* ==========================================
    PARCEL AND DELIVERY
 ========================================== */
