@@ -581,7 +581,14 @@ function completeDelivery() {
     35
 );
     showMessage("DELIVERY COMPLETE!");
+    createParticles(
+    destination.x,
+    destination.y,
+    "#e8c878",
+    25
+);
 
+playSuccessSound();
     player.x = 165;
     player.y = 300;
 }
