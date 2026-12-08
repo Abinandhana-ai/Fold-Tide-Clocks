@@ -605,32 +605,23 @@ function checkBlockerCollisions() {
 /* ==========================================
    FOLDING SYSTEM
 ========================================== */
+
 // Central Fold Button Click
-const foldButtonCanvas = document.querySelector("canvas");
+canvas.addEventListener("click", function (event) {
+    if (gameState !== "playing") return;
 
-foldButtonCanvas.addEventListener("click", function (event) {
-    const rect = foldButtonCanvas.getBoundingClientRect();
-
-    const scaleX = foldButtonCanvas.width / rect.width;
-    const scaleY = foldButtonCanvas.height / rect.height;
-
-    const mouseX = (event.clientX - rect.left) * scaleX;
-    const mouseY = (event.clientY - rect.top) * scaleY;
-
-    // Center fold button
-    const buttonX = 450;
-    const buttonY = 105;
-    const buttonRadius = 30;
+    const pos = getCanvasPosition(event);
 
     const distance = Math.hypot(
-        mouseX - buttonX,
-        mouseY - buttonY
+        pos.x - 450,
+        pos.y - 200
     );
 
-    if (distance <= buttonRadius && gameState === "playing") {
+    if (distance <= 30) {
         foldWorld();
     }
 });
+
 function foldWorld() {
     if (gameState !== "playing") return;
 
@@ -992,7 +983,7 @@ function drawPaperFolds() {
         ctx.fillStyle = "#81735f";
         ctx.font = "bold 11px Arial";
         ctx.textAlign = "center";
-        ctx.fillText("DRAG TO FOLD", 450, 250);
+        ctx.fillText("CLICK TO FOLD", 450, 250);
     }
 
     ctx.restore();
@@ -1018,8 +1009,7 @@ function drawFoldHandle() {
     ctx.font = "bold 18px Arial";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("↔", 450, 200);
-
+    ctx.fillText("↕", 450, 200);
     ctx.restore();
 }
 
