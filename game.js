@@ -1037,7 +1037,7 @@ function drawFoldHandle() {
 ========================================== */
 
 function drawDestination() {
-    const pulse = 1 + Math.sin(Date.now() * 0.004) * 0.08;
+    const pulse = 1 + Math.sin(Date.now() * 0.005) * 0.13;
 
     ctx.save();
 
