@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fold Tide Clocks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+
+        <!-- Background -->
+        <div class="background-decoration"></div>
+
+        <!-- Header -->
+        <header class="game-header">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <div>
+                    <h1>FOLD TIDE CLOCKS</h1>
+                    <p>A WORLD THAT CHANGES WITH TIME</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button id="soundBtn" class="icon-button" title="Sound">♫</button>
+                <button id="pauseBtn" class="icon-button" title="Pause">Ⅱ</button>
+                <button id="restartBtn" class="icon-button" title="Restart">↻</button>
+            </div>
+        </header>
+
+        <!-- Main Menu -->
+        <section id="mainMenu" class="screen active">
+            <div class="menu-content">
+                <div class="menu-art">
+                    <div class="art-sun"></div>
+                    <div class="art-island island-one"></div>
+                    <div class="art-island island-two"></div>
+                    <div class="paper-bird">🐦</div>
+                    <div class="art-wave"></div>
+                </div>
+
+                <p class="eyebrow">AN ADVENTURE BEYOND THE FOLDS</p>
+
+                <h2>Every Fold<br>Changes Everything.</h2>
+
+                <p class="menu-description">
+                    Explore a magical paper world, reshape its paths
+                    and deliver parcels before the tides turn.
+                </p>
+
+                <button id="startBtn" class="primary-button">
+                    START ADVENTURE <span>→</span>
+                </button>
+
+                <button id="howToBtn" class="secondary-button">
+                    HOW TO PLAY
+                </button>
+            </div>
+        </section>
+
+        <!-- How To Play -->
+        <section id="howToScreen" class="screen">
+            <div class="instruction-panel">
+                <p class="eyebrow">YOUR JOURNEY BEGINS HERE</p>
+                <h2>How To Play</h2>
+
+                <div class="instruction-list">
+                    <div class="instruction-item">
+                        <span>01</span>
+                        <div>
+                            <h3>Explore</h3>
+                            <p>Move your magical paper bird around the islands.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>02</span>
+                        <div>
+                            <h3>Collect Parcels</h3>
+                            <p>Find parcels and carry them to their destinations.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>03</span>
+                        <div>
+                            <h3>Fold The World</h3>
+                            <p>Drag paper edges to create new paths and bridges.</p>
+                        </div>
+                    </div>
+
+                    <div class="instruction-item">
+                        <span>04</span>
+                        <div>
+                            <h3>Beat The Tide</h3>
+                            <p>Complete deliveries before the local tide reverses.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="controls-info">
+                    MOVE: WASD / ARROW KEYS
+                    <br>
+                    FLY: SPACE
+                    <br>
+                    FOLD: MOUSE DRAG
+                </p>
+
+                <button id="backBtn" class="primary-button">
+                    BACK TO MENU
+                </button>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="gameScreen" class="screen">
+
+            <div class="level-heading">
+                <div>
+                    <p class="eyebrow">CURRENT MISSION</p>
+                    <h2 id="levelTitle">THE FIRST FOLD</h2>
+                </div>
+
+                <div class="level-number">
+                    <span id="levelNumber">01</span>
+                    <small>LEVEL</small>
+                </div>
+            </div>
+
+            <!-- HUD -->
+            <div class="game-hud">
+
+                <div class="hud-card">
+                    <span class="hud-label">TIDE CLOCK</span>
+                    <div class="tide-value">
+                        <span>◷</span>
+                        <strong id="tideTimer">30</strong>
+                    </div>
+                    <div class="timer-track">
+                        <div id="timerBar"></div>
+                    </div>
+                </div>
+
+                <div class="hud-card">
+                    <span class="hud-label">DELIVERIES</span>
+                    <strong id="deliveryCount">0 / 1</strong>
+                </div>
+
+                <div class="hud-card">
+                    <span class="hud-label">FOLD ENERGY</span>
+                    <strong id="foldEnergy">5</strong>
+                </div>
+
+                <div class="hud-card">
+                    <span class="hud-label">SCORE</span>
+                    <strong id="score">0000</strong>
+                </div>
+
+            </div>
+
+            <!-- Game Canvas -->
+            <div id="canvas-wrapper">
+                <canvas id="gameCanvas" width="900" height="520">
+                    Your browser does not support HTML5 Canvas.
+                </canvas>
+
+                <div id="tideWarning" class="tide-warning">
+                    TIDE REVERSING!
+                </div>
+
+                <div id="deliveryMessage" class="delivery-message">
+                    DELIVERY COMPLETE!
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-footer">
+                <div class="mission-text">
+                    <span class="mission-dot"></span>
+                    <p id="missionText">Find the parcel and reach the destination.</p>
+                </div>
+
+                <div class="control-hints">
+                    <span>WASD / ARROWS MOVE</span>
+                    <span>SPACE FLY</span>
+                    <span>DRAG TO FOLD</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Pause Screen -->
+        <section id="pauseScreen" class="overlay-screen">
+            <div class="result-panel">
+                <p class="eyebrow">TAKE A BREATH</p>
+                <h2>Adventure Paused</h2>
+                <p>Your paper world is waiting for you.</p>
+
+                <button id="resumeBtn" class="primary-button">
+                    RESUME
+                </button>
+
+                <button id="pauseRestartBtn" class="secondary-button">
+                    RESTART LEVEL
+                </button>
+            </div>
+        </section>
+
+        <!-- Win Screen -->
+        <section id="winScreen" class="overlay-screen">
+            <div class="result-panel">
+                <div class="result-icon">✦</div>
+                <p class="eyebrow">MISSION ACCOMPLISHED</p>
+                <h2 id="winTitle">Delivery Complete!</h2>
+                <p id="winDescription">Your parcel reached its destination.</p>
+
+                <div class="final-score">
+                    <span>YOUR SCORE</span>
+                    <strong id="finalScore">0000</strong>
+                </div>
+
+                <button id="nextLevelBtn" class="primary-button">
+                    NEXT LEVEL →
+                </button>
+
+                <button id="winMenuBtn" class="secondary-button">
+                    MAIN MENU
+                </button>
+            </div>
+        </section>
+
+        <!-- Game Over Screen -->
+        <section id="loseScreen" class="overlay-screen">
+            <div class="result-panel">
+                <div class="result-icon">⌛</div>
+                <p class="eyebrow">THE TIDE HAS TURNED</p>
+                <h2>Journey Interrupted</h2>
+                <p id="loseDescription">
+                    The tide changed before your delivery was complete.
+                </p>
+
+                <button id="tryAgainBtn" class="primary-button">
+                    TRY AGAIN
+                </button>
+
+                <button id="loseMenuBtn" class="secondary-button">
+                    MAIN MENU
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="game-footer-note">
+            FOLD TIDE CLOCKS <span>•</span> A PAPER WORLD ADVENTURE
+        </footer>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
