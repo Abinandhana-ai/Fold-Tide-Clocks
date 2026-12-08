@@ -1074,7 +1074,23 @@ function drawDestination() {
     ctx.beginPath();
     ctx.arc(0, 0, 9, 0, Math.PI * 2);
     ctx.fill();
+    // Destination sparkle effect
+for (let i = 0; i < 6; i++) {
+    const angle = Date.now() * 0.001 + i * Math.PI / 3;
+    const radius = 34;
 
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    ctx.fillStyle = "#e8c878";
+    ctx.globalAlpha = 0.7;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+    ctx.globalAlpha = 1;
     ctx.restore();
 }
 /* ==========================================
