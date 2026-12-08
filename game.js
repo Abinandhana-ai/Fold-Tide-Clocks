@@ -1130,7 +1130,9 @@ function drawPlayer() {
     ctx.save();
 
     ctx.translate(player.x, player.y);
-
+    const walkBounce = player.moving
+    ? Math.sin(Date.now() * 0.015) * 3
+    : 0;
     if (player.invincible > 0 && Math.floor(elapsed * 12) % 2 === 0) {
         ctx.globalAlpha = 0.35;
     }
@@ -1143,9 +1145,9 @@ function drawPlayer() {
         ? Math.sin(player.animation) * 3
         : Math.sin(elapsed * 2) * 2;
 
-    ctx.translate(0, bob - player.jumpHeight);
+    ctx.translate(0, bob - player.jumpHeight + walkBounce);
     // Jump landing shadow effect
-if (player.jumpHeight > 0) {
+    if (player.jumpHeight > 0) {
     ctx.save();
     if (player.moving) {
     ctx.globalAlpha = 0.25;
