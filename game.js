@@ -1085,12 +1085,12 @@ function drawParcel() {
     if (parcel.collected) return;
 
     const floatY = Math.sin(Date.now() * 0.004) * 5;
-
+    const glowPulse = 12 + Math.sin(Date.now() * 0.006) * 6;
     ctx.save();
     ctx.translate(parcel.x, parcel.y + floatY);
 
     ctx.shadowColor = "#d6ad66";
-    ctx.shadowBlur = 15;
+    ctx.shadowBlur = glowPulse;
 
     ctx.fillStyle = "#b9824b";
     ctx.fillRect(-11, -10, 22, 20);
