@@ -528,6 +528,13 @@ function collectParcel() {
     playSuccessSound();
 
     showMessage("PARCEL COLLECTED!");
+    score += 0;
+    createParticles(
+    player.x,
+    player.y - 25,
+    "#e8c878",
+    10
+);
 }
 
 function completeDelivery() {
