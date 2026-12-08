@@ -425,6 +425,14 @@ if (player.jumping) {
 
     player.x = nextX;
     player.y = nextY;
+    if (player.moving && Math.random() < 0.15) {
+    createParticles(
+        player.x,
+        player.y + 18,
+        "#c9a77a",
+        2
+    );
+}
 
     if (player.moving) {
         player.animation += delta * 9;
