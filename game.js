@@ -466,10 +466,16 @@ function toggleFlight() {
     player.jumping = true;
     player.jumpHeight = 1;
     player.jumpVelocity = 310;
+    createParticles(
+    player.x,
+    player.y + 15,
+    "#d6ad66",
+    7
+);
 
     playSound(660, 0.12, "triangle");
 }
-/* ==========================================
+/* ==========================================   
    PARCEL AND DELIVERY
 ========================================== */
 
@@ -628,6 +634,12 @@ function foldWorld() {
     if (foldEnergy <= 0) {
         showMessage("NO FOLD ENERGY!");
         playSound(150, 0.15);
+        createParticles(
+         W / 2,
+         H / 2,
+         "#d6ad66",
+         12
+    );
         return;
     }
 
@@ -1339,7 +1351,7 @@ function drawFoldInstructions() {
     ctx.textAlign = "center";
 
     ctx.fillText(
-        `FOLD ENERGY: ${foldEnergy}  |  DRAG THE CENTRAL HANDLE TO FOLD`,
+        `FOLD ENERGY: ${foldEnergy}  |  CLICK THE CENTRAL HANDLE TO FOLD`,
         450,
         495
     );
