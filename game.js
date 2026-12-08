@@ -848,8 +848,22 @@ function drawBackground() {
         ctx.lineTo(W, y);
         ctx.stroke();
     }
+    // Floating background particles
+ctx.save();
 
-    ctx.restore();
+for (let i = 0; i < 12; i++) {
+    const x = (i * 83 + elapsed * 12) % W;
+    const y = (i * 47 + Math.sin(elapsed + i) * 12) % H;
+
+    ctx.globalAlpha = 0.25;
+    ctx.fillStyle = "#d6ad66";
+
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+}
+
+ctx.restore();
 }
 
 function drawClouds() {
