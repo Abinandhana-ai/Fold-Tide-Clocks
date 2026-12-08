@@ -1037,37 +1037,38 @@ function drawFoldHandle() {
 ========================================== */
 
 function drawDestination() {
+    const pulse = 1 + Math.sin(Date.now() * 0.004) * 0.08;
+
     ctx.save();
 
     ctx.translate(destination.x, destination.y);
+    ctx.scale(pulse, pulse);
 
-    const pulse = Math.sin(elapsed * 3) * 4;
+    // Outer golden glow
+    ctx.shadowColor = "#e8c878";
+    ctx.shadowBlur = 25;
 
-    ctx.shadowColor = "#e5b55a";
-    ctx.shadowBlur = 18 + pulse;
-
-    ctx.fillStyle = "#e6c47e";
-
+    ctx.fillStyle = "rgba(232, 200, 120, 0.18)";
     ctx.beginPath();
-    ctx.arc(0, 0, 26 + pulse * 0.15, 0, Math.PI * 2);
+    ctx.arc(0, 0, 34, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.shadowBlur = 0;
-
-    ctx.fillStyle = "#fff9e9";
+    // Destination ring
+    ctx.shadowBlur = 12;
+    ctx.strokeStyle = "#d6ad66";
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.arc(0, 0, 16, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.arc(0, 0, 23, 0, Math.PI * 2);
+    ctx.stroke();
 
-    ctx.fillStyle = "#bd684d";
-    ctx.font = "bold 19px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("⌂", 0, 0);
+    // Center
+    ctx.fillStyle = "#e8c878";
+    ctx.beginPath();
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.restore();
 }
-
 /* ==========================================
    PARCEL
 ========================================== */
