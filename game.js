@@ -583,7 +583,7 @@ function updateBlockers() {
 }
 
 function checkBlockerCollisions() {
-    if (currentLevel !== 2 || player.flying) return;
+    if (currentLevel !== 2 || player.jumping) return;
 
     blockers.forEach(blocker => {
         const distance = Math.hypot(
@@ -1111,7 +1111,7 @@ function drawPlayer() {
         ? Math.sin(player.animation) * 3
         : Math.sin(elapsed * 2) * 2;
 
-    ctx.translate(0, bob);
+    ctx.translate(0, bob - player.jumpHeight);
 
     if (player.flying) {
         ctx.shadowColor = "#d5ad65";
