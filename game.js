@@ -1084,40 +1084,28 @@ function drawDestination() {
 function drawParcel() {
     if (parcel.collected) return;
 
+    const floatY = Math.sin(Date.now() * 0.004) * 5;
+
     ctx.save();
+    ctx.translate(parcel.x, parcel.y + floatY);
 
-    ctx.translate(parcel.x, parcel.y);
+    ctx.shadowColor = "#d6ad66";
+    ctx.shadowBlur = 15;
 
-    const bounce = Math.sin(elapsed * 4) * 4;
+    ctx.fillStyle = "#b9824b";
+    ctx.fillRect(-11, -10, 22, 20);
 
-    ctx.translate(0, bounce);
-
-    ctx.shadowColor = "#74583b55";
-    ctx.shadowBlur = 10;
-
-    ctx.fillStyle = "#fff0c9";
-    ctx.fillRect(-13, -12, 26, 24);
-
-    ctx.shadowBlur = 0;
-
-    ctx.strokeStyle = "#bd684d";
+    ctx.strokeStyle = "#f2d49b";
     ctx.lineWidth = 3;
-
     ctx.beginPath();
-    ctx.moveTo(0, -12);
-    ctx.lineTo(0, 12);
-    ctx.moveTo(-13, -3);
-    ctx.lineTo(13, -3);
+    ctx.moveTo(0, -10);
+    ctx.lineTo(0, 10);
+    ctx.moveTo(-11, 0);
+    ctx.lineTo(11, 0);
     ctx.stroke();
-
-    ctx.fillStyle = "#bd684d";
-    ctx.font = "bold 10px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("✦", 0, 5);
 
     ctx.restore();
 }
-
 /* ==========================================
    MAGICAL PAPER BIRD
 ========================================== */
