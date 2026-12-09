@@ -817,3 +817,152 @@ button {
         touch-action: none;
     }
 }
+/* Enhanced Main Menu */
+
+.menu-content {
+    max-width: 680px;
+    padding: 28px 0 35px;
+}
+
+.menu-art {
+    max-width: 570px;
+    height: 270px;
+    margin-bottom: 25px;
+    background: linear-gradient(145deg, #d9c9aa, #f6e8ce);
+    box-shadow: 0 20px 45px #806c4930;
+    border-radius: 28px;
+    animation: artEntrance 0.8s ease;
+}
+
+@keyframes artEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.paper-bird {
+    font-size: 76px;
+    left: 45%;
+    top: 55px;
+    filter: drop-shadow(0 10px 8px #55472d40);
+}
+
+.floating-parcel {
+    position: absolute;
+    z-index: 5;
+    right: 19%;
+    top: 95px;
+    font-size: 35px;
+    animation: parcelFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes parcelFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-13px) rotate(8deg);
+    }
+}
+
+.art-spark {
+    position: absolute;
+    z-index: 6;
+    color: #fff7dc;
+    font-size: 27px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.spark-one {
+    left: 18%;
+    top: 45px;
+}
+
+.spark-two {
+    right: 12%;
+    top: 35px;
+    animation-delay: .8s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: .4;
+        transform: scale(.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+.menu-content .eyebrow {
+    margin-bottom: 12px;
+}
+
+.menu-content h2 {
+    font-size: clamp(45px, 6vw, 68px);
+    line-height: 1.02;
+    letter-spacing: 1px;
+    color: var(--dark-sage);
+}
+
+.menu-description {
+    margin: 15px auto 18px;
+    max-width: 430px;
+}
+
+.menu-levels {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 20px auto 23px;
+}
+
+.menu-levels span {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: #fff9ed;
+    color: var(--dark-sage);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.menu-content .primary-button {
+    width: 250px;
+    padding: 17px;
+    border-radius: 13px;
+}
+
+.menu-content .secondary-button {
+    width: 250px;
+}
+
+@media (max-width: 700px) {
+    .menu-art {
+        height: 190px;
+    }
+
+    .menu-content h2 {
+        font-size: 43px;
+    }
+
+    .floating-parcel {
+        font-size: 27px;
+    }
+
+    .menu-levels {
+        gap: 6px;
+    }
+
+    .menu-levels span {
+        font-size: 8px;
+    }
+}
