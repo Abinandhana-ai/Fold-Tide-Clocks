@@ -24,10 +24,10 @@ The game includes interactive gameplay elements, level progression, score tracki
 
 Technologies 
 
-HTML5 – Game structure and canvas.
-CSS3 – Styling, layout, and visual effects.
-JavaScript – Game logic, controls, and interactions.
-HTML5 Canvas – Rendering the game environment and gameplay elements.
+ HTML5 – Game structure and canvas.
+ CSS3 – Styling, layout, and visual effects.
+ JavaScript – Game logic, controls, and interactions.
+ HTML5 Canvas – Rendering the game environment and gameplay elements.
 
 Controls
 
@@ -35,6 +35,7 @@ Desktop
 - Use the keyboard controls displayed in the game instructions.
 - Use the mouse for supported interactions.
 - Use the pause button to pause or resume the game.
+- 
 Mobile
 - Use the on-screen touch controls.
 - Tap the available buttons to control the gameplay.
