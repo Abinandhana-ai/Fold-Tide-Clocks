@@ -20,7 +20,7 @@
                 <span class="brand-icon">✦</span>
                 <div>
                     <h1>FOLD TIDE CLOCKS</h1>
-                    <p>A WORLD THAT CHANGES WITH TIME</p>
+                    <p>PAPER WORLD DELIVERY GAME</p>
                 </div>
             </div>
 
@@ -42,17 +42,17 @@
                     <div class="art-wave"></div>
                 </div>
 
-                <p class="eyebrow">AN ADVENTURE BEYOND THE FOLDS</p>
+                <p class="eyebrow">DELIVERY CHALLENGE</p>
 
-                <h2>Every Fold<br>Changes Everything.</h2>
+                <h2>Fold Tide Clocks</h2>
 
                 <p class="menu-description">
-                    Explore a magical paper world, reshape its paths
-                    and deliver parcels before the tides turn.
+                    Collect parcels, fold the bridge and complete each delivery
+                    before the tide clock runs out.
                 </p>
 
                 <button id="startBtn" class="primary-button">
-                    START ADVENTURE <span>→</span>
+                    PLAY GAME <span>→</span>
                 </button>
 
                 <button id="howToBtn" class="secondary-button">
@@ -72,7 +72,7 @@
                         <span>01</span>
                         <div>
                             <h3>Explore</h3>
-                            <p>Move your magical paper bird around the islands.</p>
+                            <p>Move across the islands using the directional controls.</p>
                         </div>
                     </div>
 
@@ -88,7 +88,7 @@
                         <span>03</span>
                         <div>
                             <h3>Fold The World</h3>
-                            <p>Drag paper edges to create new paths and bridges.</p>
+                            <p>Tap the central handle to open the bridge before crossing.</p>
                         </div>
                     </div>
 
@@ -96,7 +96,7 @@
                         <span>04</span>
                         <div>
                             <h3>Beat The Tide</h3>
-                            <p>Complete deliveries before the local tide reverses.</p>
+                            <p>Complete all deliveries before the tide clock reaches zero.</p>
                         </div>
                     </div>
                 </div>
@@ -104,9 +104,9 @@
                 <p class="controls-info">
                     MOVE: WASD / ARROW KEYS
                     <br>
-                    FLY: SPACE
+                    JUMP: SPACE / TOUCH BUTTON
                     <br>
-                    FOLD: MOUSE DRAG
+                    FOLD: TAP CENTRAL HANDLE
                 </p>
 
                 <button id="backBtn" class="primary-button">
@@ -176,6 +176,19 @@
                 </div>
             </div>
 
+            <!-- Mobile Touch Controls -->
+            <div id="touchControls" class="touch-controls" aria-label="Touch game controls">
+                <div class="touch-pad">
+                    <button type="button" data-key="arrowup" aria-label="Move up">▲</button>
+                    <div class="touch-pad-middle">
+                        <button type="button" data-key="arrowleft" aria-label="Move left">◀</button>
+                        <button type="button" data-key="arrowdown" aria-label="Move down">▼</button>
+                        <button type="button" data-key="arrowright" aria-label="Move right">▶</button>
+                    </div>
+                </div>
+                <button type="button" id="touchJump" class="touch-action">JUMP</button>
+            </div>
+
             <!-- Game Controls -->
             <div class="game-footer">
                 <div class="mission-text">
@@ -185,8 +198,8 @@
 
                 <div class="control-hints">
                     <span>WASD / ARROWS MOVE</span>
-                    <span>SPACE FLY</span>
-                    <span>CLICK TO FOLD</span>
+                    <span>SPACE JUMP</span>
+                    <span>TAP CENTRAL HANDLE TO FOLD</span>
                 </div>
             </div>
 
@@ -236,10 +249,10 @@
         <section id="loseScreen" class="overlay-screen">
             <div class="result-panel">
                 <div class="result-icon">⌛</div>
-                <p class="eyebrow">THE TIDE HAS TURNED</p>
-                <h2>Journey Interrupted</h2>
+                <p class="eyebrow">MISSION FAILED</p>
+                <h2>Game Over</h2>
                 <p id="loseDescription">
-                    The tide changed before your delivery was complete.
+                    The mission was not completed in time.
                 </p>
 
                 <button id="tryAgainBtn" class="primary-button">
@@ -254,7 +267,7 @@
 
         <!-- Footer -->
         <footer class="game-footer-note">
-            FOLD TIDE CLOCKS <span>•</span> A PAPER WORLD ADVENTURE
+            FOLD TIDE CLOCKS
         </footer>
 
     </div>

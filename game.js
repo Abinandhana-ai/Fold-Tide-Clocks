@@ -144,15 +144,33 @@ function playSound(frequency = 440, duration = 0.12, type = "sine") {
 }
 
 function playSuccessSound() {
-    playSound(523, 0.15);
-    setTimeout(() => playSound(659, 0.15), 130);
-    setTimeout(() => playSound(784, 0.25), 260);
+    if (!soundEnabled) return;
+    playSound(660, 0.10, "sine");
+    setTimeout(() => playSound(880, 0.13, "sine"), 90);
+    setTimeout(() => playSound(1046, 0.20, "triangle"), 190);
 }
 
-function playTideSound() {
-    playSound(220, 0.35, "triangle");
-    setTimeout(() => playSound(165, 0.4, "triangle"), 180);
+function playFoldSound() {
+    if (!soundEnabled) return;
+    playSound(330, 0.12, "triangle");
+    setTimeout(() => playSound(495, 0.16, "sine"), 75);
+    setTimeout(() => playSound(740, 0.22, "triangle"), 150);
 }
+
+function playWinSound() {
+    if (!soundEnabled) return;
+    [523, 659, 784, 1046].forEach((frequency, index) => {
+        setTimeout(() => playSound(frequency, 0.24, "sine"), index * 150);
+    });
+}
+
+function playLoseSound() {
+    if (!soundEnabled) return;
+    playSound(260, 0.22, "triangle");
+    setTimeout(() => playSound(196, 0.28, "triangle"), 170);
+    setTimeout(() => playSound(130, 0.42, "sawtooth"), 360);
+}
+
 
 /* ==========================================
    GAME INITIALIZATION
@@ -175,6 +193,7 @@ function startGame(level = 1) {
     tideWarningShown = false;
 
     elapsed = 0;
+    keys = {};
     particles = [];
     blockers = [];
 
@@ -286,7 +305,11 @@ function update(delta) {
     elapsed += delta;
 
     updateTimer(delta);
+    if (gameState !== "playing") return;
+
     updatePlayer(delta);
+    if (gameState !== "playing") return;
+
     updateBlockers();
     updateClouds(delta);
     updateParticles(delta);
@@ -298,17 +321,15 @@ function updateTimer(delta) {
     timer -= delta;
 
     if (timer <= 0) {
-        timer = LEVEL_DURATION;
-        reverseTide();
+        timer = 0;
+        updateHUD();
+        gameOver("Time expired before all deliveries were completed.");
+        return;
     }
 
     if (timer <= 5 && !tideWarningShown) {
         tideWarningShown = true;
         showTideWarning();
-    }
-
-    if (timer > 5) {
-        tideWarningShown = false;
     }
 }
 
@@ -322,45 +343,6 @@ function showTideWarning() {
             $("tideWarning").classList.remove("show");
         }
     }, 1300);
-}
-
-/* ==========================================
-   TIDE REVERSAL
-========================================== */
-
-function reverseTide() {
-    tideReversed = !tideReversed;
-
-    folded = !folded;
-
-    timer = LEVEL_DURATION;
-
-    tideWarningShown = false;
-
-    foldEnergy = Math.min(
-        foldEnergy + 1,
-        MAX_FOLD_ENERGY
-    );
-
-    createParticles(450, 260, "#d4a75d", 30);
-
-    playTideSound();
-
-    $("tideWarning").textContent = tideReversed
-        ? "TIDE REVERSED!"
-        : "TIDE RETURNED!";
-
-    $("tideWarning").classList.add("show");
-
-    setTimeout(() => {
-        $("tideWarning").classList.remove("show");
-        $("tideWarning").textContent = "TIDE REVERSING!";
-    }, 1700);
-
-    if (player.x > 385 && player.x < 515 && !player.flying) {
-        player.x = tideReversed ? 365 : 535;
-        player.y = 300;
-    }
 }
 
 /* ==========================================
@@ -417,10 +399,11 @@ if (player.jumping) {
     if (dx < 0) player.direction = -1;
     if (dx > 0) player.direction = 1;
 
-    if (!player.flying && !isOnPaperBridge(nextX, nextY)) {
-        if (nextX > 390 && nextX < 510) {
-            nextX = player.x < 450 ? 385 : 515;
-        }
+    // The central passage is dangerous until the player folds the bridge.
+    const enteringGap = nextX > 390 && nextX < 510 && nextY > 260 && nextY < 345;
+    if (enteringGap && !folded) {
+        gameOver("Fold the central handle before crossing the bridge.");
+        return;
     }
 
     player.x = nextX;
@@ -454,13 +437,6 @@ if (player.jumping) {
     }
 }
 
-function isOnPaperBridge(x, y) {
-    return folded &&
-        x > 390 &&
-        x < 510 &&
-        y > 260 &&
-        y < 345;
-}
 
 /* ==========================================
    PLAYER FLYING
@@ -617,23 +593,21 @@ function updateBlockers() {
 }
 
 function checkBlockerCollisions() {
-    if (currentLevel !== 2 || player.jumping) return;
+    if (currentLevel !== 2 || gameState !== "playing") return;
 
-    blockers.forEach(blocker => {
+    for (const blocker of blockers) {
         const distance = Math.hypot(
             player.x - blocker.x,
             player.y - blocker.y
         );
 
-        if (distance < blocker.radius + 15 && player.invincible <= 0) {
-            player.invincible = 1;
-            player.x = Math.max(55, player.x - 45);
-
-            playSound(160, 0.15, "square");
-
-            createParticles(player.x, player.y, "#bd684d", 12);
+        // Any contact with either Level 2 obstacle ends the run.
+        if (distance < blocker.radius + 15) {
+            createParticles(player.x, player.y, "#bd684d", 22);
+            gameOver("You touched an obstacle. Avoid both hazards in Level 2.");
+            return;
         }
-    });
+    }
 }
 
 /* ==========================================
@@ -678,11 +652,11 @@ function foldWorld() {
     createParticles(450, 300, "#d6ad66", 25);
     
 
-    playSound(550, 0.2, "triangle");
+    playFoldSound();
 
     $("missionText").textContent = folded
-        ? "Bridge created! Cross the folded paper."
-        : "Bridge closed! Find another route.";
+        ? "Bridge open. Cross the central passage."
+        : "Bridge closed. Fold it before crossing.";
 
     updateHUD();
 }
@@ -696,55 +670,6 @@ function getCanvasPosition(event) {
     };
 }
 
-canvas.addEventListener("pointerdown", event => {
-    if (gameState !== "playing") return;
-
-    const pos = getCanvasPosition(event);
-
-    mouse.down = true;
-    mouse.startX = pos.x;
-    mouse.startY = pos.y;
-    mouse.x = pos.x;
-    mouse.y = pos.y;
-
-    mouse.folding =
-        pos.x > 385 &&
-        pos.x < 515 &&
-        pos.y > 150 &&
-        pos.y < 255;
-
-    canvas.setPointerCapture(event.pointerId);
-});
-
-canvas.addEventListener("pointermove", event => {
-    const pos = getCanvasPosition(event);
-
-    mouse.x = pos.x;
-    mouse.y = pos.y;
-});
-
-canvas.addEventListener("pointerup", event => {
-    if (!mouse.down) return;
-
-    const pos = getCanvasPosition(event);
-
-    const distance = Math.hypot(
-        pos.x - mouse.startX,
-        pos.y - mouse.startY
-    );
-
-    if (mouse.folding && distance > 25) {
-        foldWorld();
-    }
-
-    mouse.down = false;
-    mouse.folding = false;
-});
-
-canvas.addEventListener("pointercancel", () => {
-    mouse.down = false;
-    mouse.folding = false;
-});
 
 /* ==========================================
    CLOUDS
@@ -848,22 +773,8 @@ function drawBackground() {
         ctx.lineTo(W, y);
         ctx.stroke();
     }
-    // Floating background particles
-ctx.save();
-
-for (let i = 0; i < 12; i++) {
-    const x = (i * 83 + elapsed * 12) % W;
-    const y = (i * 47 + Math.sin(elapsed + i) * 12) % H;
-
-    ctx.globalAlpha = 0.25;
-    ctx.fillStyle = "#d6ad66";
-
-    ctx.beginPath();
-    ctx.arc(x, y, 2, 0, Math.PI * 2);
-    ctx.fill();
-}
-
-ctx.restore();
+    
+    ctx.restore();
 }
 
 function drawClouds() {
@@ -1038,7 +949,7 @@ function drawPaperFolds() {
         ctx.fillStyle = "#81735f";
         ctx.font = "bold 11px Arial";
         ctx.textAlign = "center";
-        ctx.fillText("CLICK TO FOLD", 450, 250);
+        ctx.fillText("TAP TO FOLD", 450, 250);
     }
 
     ctx.restore();
@@ -1411,7 +1322,7 @@ function drawFoldInstructions() {
     ctx.textAlign = "center";
 
     ctx.fillText(
-        `FOLD ENERGY: ${foldEnergy}  |  CLICK THE CENTRAL HANDLE TO FOLD`,
+        `FOLD ENERGY: ${foldEnergy}  |  TAP THE CENTRAL HANDLE`,
         450,
         495
     );
@@ -1445,7 +1356,7 @@ function updateHUD() {
     $("tideTimer").textContent = Math.ceil(timer);
 
     $("timerBar").style.width =
-        `${Math.max(0, timer / LEVEL_DURATION * 100)}%`;
+        `${Math.max(0, timer / levels[currentLevel].timer * 100)}%`;
 
     $("deliveryCount").textContent =
         `${deliveries} / ${totalDeliveries}`;
@@ -1466,7 +1377,7 @@ function finishLevel() {
 
     createParticles(player.x, player.y, "#d6ad66", 40);
 
-    playSuccessSound();
+    playWinSound();
 
     $("finalScore").textContent = String(score).padStart(4, "0");
 
@@ -1487,17 +1398,16 @@ function finishLevel() {
     showOverlay("winScreen");
 }
 
-function gameOver() {
+function gameOver(reason = "Time expired before the mission was completed.") {
     if (gameState !== "playing") return;
 
     gameState = "lost";
 
     cancelAnimationFrame(animationFrame);
 
-    playSound(130, 0.4, "triangle");
+    playLoseSound();
 
-    $("loseDescription").textContent =
-        "The tide changed before your delivery was complete. Try another route!";
+    $("loseDescription").textContent = reason;
 
     showOverlay("loseScreen");
 }
@@ -1542,6 +1452,42 @@ window.addEventListener("keyup", event => {
 window.addEventListener("blur", () => {
     keys = {};
 });
+
+/* ==========================================
+   MOBILE TOUCH CONTROLS
+========================================== */
+
+const touchPad = $("touchControls");
+if (touchPad) {
+    touchPad.querySelectorAll("[data-key]").forEach(button => {
+        const key = button.dataset.key;
+        const press = event => {
+            event.preventDefault();
+            if (gameState !== "playing") return;
+            keys[key] = true;
+            button.classList.add("pressed");
+            try { button.setPointerCapture(event.pointerId); } catch (_) {}
+        };
+        const release = event => {
+            event.preventDefault();
+            keys[key] = false;
+            button.classList.remove("pressed");
+        };
+        button.addEventListener("pointerdown", press);
+        button.addEventListener("pointerup", release);
+        button.addEventListener("pointercancel", release);
+        button.addEventListener("lostpointercapture", release);
+        button.addEventListener("contextmenu", event => event.preventDefault());
+    });
+
+    const jumpButton = $("touchJump");
+    if (jumpButton) {
+        jumpButton.addEventListener("pointerdown", event => {
+            event.preventDefault();
+            if (gameState === "playing") toggleFlight();
+        });
+    }
+}
 
 /* ==========================================
    PAUSE SYSTEM
