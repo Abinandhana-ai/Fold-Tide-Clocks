@@ -35,7 +35,7 @@ Desktop
 - Use the keyboard controls displayed in the game instructions.
 - Use the mouse for supported interactions.
 - Use the pause button to pause or resume the game.
-- 
+
 Mobile
 - Use the on-screen touch controls.
 - Tap the available buttons to control the gameplay.
