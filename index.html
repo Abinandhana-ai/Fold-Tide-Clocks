@@ -34,22 +34,31 @@
         <!-- Main Menu -->
         <section id="mainMenu" class="screen active">
             <div class="menu-content">
+
                 <div class="menu-art">
                     <div class="art-sun"></div>
                     <div class="art-island island-one"></div>
                     <div class="art-island island-two"></div>
-                    <div class="paper-bird">🐦</div>
                     <div class="art-wave"></div>
+                    <div class="paper-bird">🐦</div>
+                    <div class="floating-parcel">📦</div>
+                    <div class="art-spark spark-one">✦</div>
+                    <div class="art-spark spark-two">✧</div>
                 </div>
 
-                <p class="eyebrow">DELIVERY CHALLENGE</p>
+                <p class="eyebrow">TWO LEVELS · ONE DELIVERY MISSION</p>
 
-                <h2>Fold Tide Clocks</h2>
+                <h2>READY TO<br>DELIVER?</h2>
 
                 <p class="menu-description">
-                    Collect parcels, fold the bridge and complete each delivery
-                    before the tide clock runs out.
+                    Explore floating islands, fold your path
+                    and deliver every parcel before time runs out.
                 </p>
+
+                <div class="menu-levels">
+                    <span>LEVEL 01 · THE FIRST FOLD</span>
+                    <span>LEVEL 02 · THE FINAL PASSAGE</span>
+                </div>
 
                 <button id="startBtn" class="primary-button">
                     PLAY GAME <span>→</span>
@@ -58,16 +67,19 @@
                 <button id="howToBtn" class="secondary-button">
                     HOW TO PLAY
                 </button>
+
             </div>
         </section>
 
         <!-- How To Play -->
         <section id="howToScreen" class="screen">
             <div class="instruction-panel">
+
                 <p class="eyebrow">YOUR JOURNEY BEGINS HERE</p>
                 <h2>How To Play</h2>
 
                 <div class="instruction-list">
+
                     <div class="instruction-item">
                         <span>01</span>
                         <div>
@@ -99,6 +111,7 @@
                             <p>Complete all deliveries before the tide clock reaches zero.</p>
                         </div>
                     </div>
+
                 </div>
 
                 <p class="controls-info">
@@ -112,6 +125,7 @@
                 <button id="backBtn" class="primary-button">
                     BACK TO MENU
                 </button>
+
             </div>
         </section>
 
@@ -163,6 +177,7 @@
 
             <!-- Game Canvas -->
             <div id="canvas-wrapper">
+
                 <canvas id="gameCanvas" width="900" height="520">
                     Your browser does not support HTML5 Canvas.
                 </canvas>
@@ -174,26 +189,49 @@
                 <div id="deliveryMessage" class="delivery-message">
                     DELIVERY COMPLETE!
                 </div>
+
             </div>
 
             <!-- Mobile Touch Controls -->
             <div id="touchControls" class="touch-controls" aria-label="Touch game controls">
+
                 <div class="touch-pad">
-                    <button type="button" data-key="arrowup" aria-label="Move up">▲</button>
+
+                    <button type="button" data-key="arrowup" aria-label="Move up">
+                        ▲
+                    </button>
+
                     <div class="touch-pad-middle">
-                        <button type="button" data-key="arrowleft" aria-label="Move left">◀</button>
-                        <button type="button" data-key="arrowdown" aria-label="Move down">▼</button>
-                        <button type="button" data-key="arrowright" aria-label="Move right">▶</button>
+
+                        <button type="button" data-key="arrowleft" aria-label="Move left">
+                            ◀
+                        </button>
+
+                        <button type="button" data-key="arrowdown" aria-label="Move down">
+                            ▼
+                        </button>
+
+                        <button type="button" data-key="arrowright" aria-label="Move right">
+                            ▶
+                        </button>
+
                     </div>
                 </div>
-                <button type="button" id="touchJump" class="touch-action">JUMP</button>
+
+                <button type="button" id="touchJump" class="touch-action">
+                    JUMP
+                </button>
+
             </div>
 
             <!-- Game Controls -->
             <div class="game-footer">
+
                 <div class="mission-text">
                     <span class="mission-dot"></span>
-                    <p id="missionText">Find the parcel and reach the destination.</p>
+                    <p id="missionText">
+                        Find the parcel and reach the destination.
+                    </p>
                 </div>
 
                 <div class="control-hints">
@@ -201,6 +239,7 @@
                     <span>SPACE JUMP</span>
                     <span>TAP CENTRAL HANDLE TO FOLD</span>
                 </div>
+
             </div>
 
         </section>
@@ -208,6 +247,7 @@
         <!-- Pause Screen -->
         <section id="pauseScreen" class="overlay-screen">
             <div class="result-panel">
+
                 <p class="eyebrow">TAKE A BREATH</p>
                 <h2>Adventure Paused</h2>
                 <p>Your paper world is waiting for you.</p>
@@ -219,16 +259,23 @@
                 <button id="pauseRestartBtn" class="secondary-button">
                     RESTART LEVEL
                 </button>
+
             </div>
         </section>
 
         <!-- Win Screen -->
         <section id="winScreen" class="overlay-screen">
             <div class="result-panel">
+
                 <div class="result-icon">✦</div>
+
                 <p class="eyebrow">MISSION ACCOMPLISHED</p>
+
                 <h2 id="winTitle">Delivery Complete!</h2>
-                <p id="winDescription">Your parcel reached its destination.</p>
+
+                <p id="winDescription">
+                    Your parcel reached its destination.
+                </p>
 
                 <div class="final-score">
                     <span>YOUR SCORE</span>
@@ -242,48 +289,34 @@
                 <button id="winMenuBtn" class="secondary-button">
                     MAIN MENU
                 </button>
+
             </div>
         </section>
 
         <!-- Game Over Screen -->
-        <section id="mainMenu" class="screen active">
-    <div class="menu-content">
+        <section id="loseScreen" class="overlay-screen">
+            <div class="result-panel">
 
-        <div class="menu-art">
-            <div class="art-sun"></div>
-            <div class="art-island island-one"></div>
-            <div class="art-island island-two"></div>
-            <div class="art-wave"></div>
-            <div class="paper-bird">🐦</div>
-            <div class="floating-parcel">📦</div>
-            <div class="art-spark spark-one">✦</div>
-            <div class="art-spark spark-two">✧</div>
-        </div>
+                <div class="result-icon">⌛</div>
 
-        <p class="eyebrow">TWO LEVELS · ONE DELIVERY MISSION</p>
+                <p class="eyebrow">MISSION FAILED</p>
 
-        <h2>READY TO<br>DELIVER?</h2>
+                <h2>Game Over</h2>
 
-        <p class="menu-description">
-            Explore floating islands, fold your path
-            and deliver every parcel before time runs out.
-        </p>
+                <p id="loseDescription">
+                    The mission was not completed in time.
+                </p>
 
-        <div class="menu-levels">
-            <span>LEVEL 01 · THE FIRST FOLD</span>
-            <span>LEVEL 02 · THE FINAL PASSAGE</span>
-        </div>
+                <button id="tryAgainBtn" class="primary-button">
+                    TRY AGAIN
+                </button>
 
-        <button id="startBtn" class="primary-button">
-            PLAY GAME <span>→</span>
-        </button>
+                <button id="loseMenuBtn" class="secondary-button">
+                    MAIN MENU
+                </button>
 
-        <button id="howToBtn" class="secondary-button">
-            HOW TO PLAY
-        </button>
-
-    </div>
-</section>
+            </div>
+        </section>
 
         <!-- Footer -->
         <footer class="game-footer-note">
@@ -293,5 +326,6 @@
     </div>
 
     <script src="game.js"></script>
+
 </body>
 </html>
